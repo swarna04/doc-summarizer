@@ -12,7 +12,7 @@ PDF --> Parse (PyMuPDF) --> Chunk (fixed | structure-aware) --> Summarize (map/r
 
 - **Parsing**: Extracts text blocks with font metadata, detects headings, strips repeated headers/footers
 - **Chunking**: Two strategies with configurable size/overlap
-  - `fixed` -- character-based splits with boundary cascade (heading, paragraph, line, sentence, hard cut)
+  - `fixed` -- character-based splits with boundary cascade (paragraph, line, sentence, hard cut)
   - `structure_aware` -- groups text blocks by detected section headings, splits within sections as needed
 - **Summarization**: Hierarchical map/reduce -- chunk summaries, section summaries, document summary
 - **Evaluation**: Coverage checking against golden reference points with a three-tier fallback:
@@ -210,5 +210,5 @@ app/
 config/default.yaml             # Default chunking/summarization settings
 evals/cases/                    # Golden reference-point eval cases
 experiments/                    # Experiment configuration files
-tests/                          # 75 tests across 8 test files
+tests/                          # 75 tests across 9 test files
 ```
