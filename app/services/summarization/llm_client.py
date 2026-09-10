@@ -2,8 +2,6 @@ import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from openai import OpenAI
-
 from app.config import AzureOpenAISettings
 
 
@@ -37,10 +35,12 @@ class LLMClient(ABC):
 
 class AzureOpenAIClient(LLMClient):
     def __init__(self, settings: AzureOpenAISettings):
+        from openai import OpenAI
         self.settings = settings
         self.client = OpenAI(
             api_key=settings.api_key,
             base_url=settings.endpoint,
+            timeout=settings.timeout,
         )
         self.deployment = settings.deployment
 

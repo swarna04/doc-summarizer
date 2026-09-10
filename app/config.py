@@ -14,6 +14,7 @@ class AzureOpenAISettings(BaseSettings):
     api_version: str = "2024-12-01-preview"
     embeddings_deployment: str = ""
     judge_deployment: str = ""
+    timeout: float = 60.0
 
 
 class ChunkingSettings(BaseSettings):

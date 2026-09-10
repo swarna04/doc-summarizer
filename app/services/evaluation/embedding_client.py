@@ -1,8 +1,6 @@
 import math
 from abc import ABC, abstractmethod
 
-from openai import OpenAI
-
 from app.config import AzureOpenAISettings
 
 
@@ -14,9 +12,11 @@ class EmbeddingClient(ABC):
 
 class AzureOpenAIEmbeddingClient(EmbeddingClient):
     def __init__(self, settings: AzureOpenAISettings):
+        from openai import OpenAI
         self.client = OpenAI(
             api_key=settings.api_key,
             base_url=settings.endpoint,
+            timeout=settings.timeout,
         )
         self.deployment = settings.embeddings_deployment
 
