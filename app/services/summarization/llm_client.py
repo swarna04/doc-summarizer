@@ -52,6 +52,7 @@ class AzureOpenAIClient(LLMClient):
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
+            temperature=temperature,
             max_completion_tokens=max_tokens,
         )
         elapsed_ms = int((time.monotonic() - start) * 1000)
